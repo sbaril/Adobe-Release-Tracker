@@ -26,6 +26,8 @@ header { grid-column:1/-1; border-bottom:1px solid var(--border); padding:0 28px
 .logo-icon { width:32px; height:32px; flex-shrink:0; border-radius:8px; overflow:hidden; }
 header h1 { font-size:14px; font-weight:500; white-space:nowrap; }
 .header-sub { font-size:12px; color:var(--muted); margin-left:14px; white-space:nowrap; }
+.header-disclaimer { margin-left:auto; font-size:10.5px; color:var(--hint); font-weight:400; white-space:normal; text-align:right; padding-left:16px; }
+.mobile-disclaimer { display:none; }
 .tag-updated { font-size:11px; color:var(--muted); font-family:'DM Mono',monospace; border:1px solid var(--border); padding:3px 8px; border-radius:6px; white-space:nowrap; flex-shrink:0; }
 .hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--muted); padding:6px; border-radius:6px; flex-shrink:0; }
 .hamburger:hover { color:var(--text); background:var(--bg2); }
@@ -323,6 +325,8 @@ mark { background:transparent; color:var(--text); font-weight:600; border-bottom
   /* Header */
   header { padding:0 16px; }
   .header-sub { display:none; }
+  .header-disclaimer { display:none; }
+  .mobile-disclaimer { display:block; font-size:10px; color:var(--hint); text-align:center; padding:4px 16px; border-bottom:1px solid var(--border); background:var(--bg); line-height:1.4; }
   .tag-updated { font-size:10px; padding:2px 6px; }
   .hamburger { display:flex; align-items:center; justify-content:center; margin-left:8px; }
 
@@ -392,15 +396,17 @@ mark { background:transparent; color:var(--text); font-weight:600; border-bottom
 </svg></div>
     <h1>Adobe Release Tracker</h1>
     <span class="header-sub">37 apps · weekly tracker</span>
-    <span class="header-sub" style="margin-left:auto;font-size:10.5px;color:var(--hint);font-weight:400;white-space:normal;text-align:right;">Personal project · tracks public release notes from Adobe Creative solutions · not affiliated with Adobe</span>
+    <span class="header-disclaimer">Personal project · tracks public release notes from Adobe Creative solutions · not affiliated with Adobe</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
-    <span class="tag-updated">updated 2026-12-02</span>
+    <span class="tag-updated">updated 2026-12-07</span>
     <button class="hamburger" id="hamburger-btn" aria-label="Open app list">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </div>
 </header>
+
+<div class="mobile-disclaimer">Personal project · tracks public release notes from Adobe Creative solutions · not affiliated with Adobe</div>
 
 <!-- Active app chip — visible on mobile only -->
 <div class="active-chip" id="active-chip">
@@ -2016,7 +2022,7 @@ const APPS = {
 
 const DATA = {
 
-illustrator:{lastChecked:"2026-12-02",releases:[
+illustrator:{lastChecked:"2026-12-07",releases:[
   {version:"31.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"AI Assistant (Beta) — automate multi-step production tasks with simple prompts: organize layers, edit content, prepare artwork for print; uses AI credits from paid plan",url:"https://helpx.adobe.com/illustrator/desktop/new-features/whats-new.html"},
     {name:"Blend improvements — create smoother blends with new Blend panel; on-canvas easing handles for fine-tuning transitions between objects",url:"https://helpx.adobe.com/illustrator/desktop/new-features/whats-new.html"},
@@ -2115,7 +2121,7 @@ illustrator:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-photoshop:{lastChecked:"2026-12-02",releases:[
+photoshop:{lastChecked:"2026-12-07",releases:[
   {version:"28.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Relight (GA) — add, adjust, and reshape non-destructive lights in any photo; reopen and edit at any time; available via Layer menu",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/whats-new-in-adobe-photoshop-on-desktop.html"},
     {name:"Remove tool enhancements — now detects and removes shadows, reflections, ripples, and other contextually related effects alongside the main subject",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/whats-new-in-adobe-photoshop-on-desktop.html"},
@@ -2126,6 +2132,9 @@ photoshop:{lastChecked:"2026-12-02",releases:[
     {name:"Ungating premium generative AI features — existing generative credits now usable across both standard and premium features for eligible subscribers",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html"},
     {name:"Large PSD/PSB file performance — multi-threaded reading and smarter write handling deliver measurable improvements when opening and saving large files",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html"},
     {name:"Export to Firefly from Photoshop — send any image directly to Firefly web to use as source for video generation",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/whats-new-in-adobe-photoshop-on-desktop.html"},
+    {name:"Generative Restyle — transform the visual style of an image using a text prompt or reference image while preserving subject and composition; available on pixel layers",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html"},
+    {name:"Quick Compare — toggle split view before/after to evaluate any edit against the starting image with one keypress",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html"},
+    {name:"Photoshop LTS 2026 version — current LTS version is 27.11.1 for users who need long-term stability",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html"},
   ]},
   {version:"27.10",name:"August 2026 release",date:"Aug. 27, 2026",isNew:false,features:[
     {name:"AI Assisted Editor (Beta) — use Firefly creative tools directly from Photoshop; edit with natural language prompts in the Contextual Task Bar without choosing tools or navigating menus",url:"https://helpx.adobe.com/photoshop/desktop/generative-ai/use-ai-assisted-mode.html"},
@@ -2200,7 +2209,7 @@ photoshop:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-indesign:{lastChecked:"2026-12-02",releases:[
+indesign:{lastChecked:"2026-12-07",releases:[
   {version:"22.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"AI Assistant (Beta) — ask questions and handle routine layout tasks with prompts; edit layouts and run multi-step workflows; uses AI credits",url:"https://helpx.adobe.com/indesign/desktop/whats-new/whats-new.html"},
     {name:"Co-editing (Beta) — multiple designers can work on the same InDesign layout simultaneously in real time",url:"https://helpx.adobe.com/indesign/desktop/whats-new/whats-new.html"},
@@ -2243,7 +2252,7 @@ indesign:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-fresco:{lastChecked:"2026-12-02",releases:[
+fresco:{lastChecked:"2026-12-07",releases:[
   {version:"8.0",name:"October 2026 release",date:"Oct. 2026",isNew:false,features:[
     {name:"Export without sign-in — export and share artwork, motion, timelapse, and Premiere Mobile outputs without signing in; sign-in prompt appears only for Content Credentials",url:"https://helpx.adobe.com/fresco/desktop/introduction/whats-new.html"},
     {name:"Canvas recording improvements (iPhone) — enter record mode and start brushing to capture first stroke; undo affects only current recording, earlier artwork stays unchanged",url:"https://helpx.adobe.com/fresco/desktop/introduction/whats-new.html"},
@@ -2279,7 +2288,7 @@ fresco:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-express:{lastChecked:"2026-12-02",releases:[
+express:{lastChecked:"2026-12-07",releases:[
   {version:"Aug. 2026",name:"August 2026 release",date:"Sep. 3, 2026",isNew:false,features:[
     {name:"Generate sound effects — create desired sound effects for audiovisual projects using text prompts, with optional voice input to guide timing and energy",url:"https://helpx.adobe.com/express/web/whats-new/whats-new.html"},
     {name:"Publish content to YouTube — plan, preview, schedule, and publish content to YouTube directly from Content Scheduler",url:"https://helpx.adobe.com/express/web/publish-and-share/share-to-social-media/connect-youtube.html"},
@@ -2330,7 +2339,7 @@ express:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-premiere:{lastChecked:"2026-12-02",releases:[
+premiere:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Color Mode (GA) — dedicated color grading workspace built for editors; right next to the edit; Vignette and Midtones Style Modules",url:"https://helpx.adobe.com/premiere/desktop/whats-new/whats-new.html"},
     {name:"Auto Color — corrects color temperature and exposure of a clip, custom group, or entire sequence in one click",url:"https://helpx.adobe.com/premiere/desktop/whats-new/whats-new.html"},
@@ -2408,7 +2417,7 @@ premiere:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-aftereffects:{lastChecked:"2026-12-02",releases:[
+aftereffects:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"AI Assistant (Beta) — creative agent for After Effects: organizes projects, writes and fixes expressions, generates images and videos from natural language prompts",url:"https://helpx.adobe.com/after-effects/desktop/what-s-new/whats-new.html"},
     {name:"Contour Paint effect — stylized paint effect that analyzes and smears pixels along detected contours in the frame",url:"https://helpx.adobe.com/after-effects/desktop/what-s-new/whats-new.html"},
@@ -2484,7 +2493,7 @@ aftereffects:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-audition:{lastChecked:"2026-12-02",releases:[
+audition:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",isBugFix:true,date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Bug fixes only — no new features in this release",url:"https://helpx.adobe.com/audition/desktop/introduction/audition-releasenotes.html"},
   ]},
@@ -2502,7 +2511,7 @@ audition:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-mediaencoder:{lastChecked:"2026-12-02",releases:[
+mediaencoder:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Native NVIDIA RTX Spark support on Windows ARM (ARM64) — uses NVIDIA TensorRT to accelerate on-device AI features; targets Copilot+ PCs with the N1X chip",url:"https://helpx.adobe.com/media-encoder/desktop/introduction/whats-new.html"},
     {name:"Bug fixes and stability improvements",url:"https://helpx.adobe.com/media-encoder/desktop/introduction/whats-new.html"},
@@ -2526,7 +2535,7 @@ mediaencoder:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-animate:{lastChecked:"2026-12-02",releases:[
+animate:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Turntable — explore new angles and refine designs without redrawing; view 2D artwork from multiple perspectives (first AI-powered feature in Animate since maintenance mode)",url:"https://helpx.adobe.com/animate/desktop/introduction-to-animate/whats-new.html"},
     {name:"Content Credentials — assets containing generative AI content now include Content Credentials to keep AI-generated content identifiable",url:"https://helpx.adobe.com/animate/desktop/introduction-to-animate/release-notes.html"},
@@ -2540,7 +2549,7 @@ animate:{lastChecked:"2026-12-02",releases:[
     {name:"Stability and performance improvements only",url:"https://helpx.adobe.com/animate/desktop/introduction-to-animate/release-notes.html"},
   ]},
 ]},
-characteranimator:{lastChecked:"2026-12-02",releases:[
+characteranimator:{lastChecked:"2026-12-07",releases:[
   {version:"27.0",name:"November 2026 — MAX release",isBugFix:true,date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Stability and performance improvements only — no new features in this release",url:"https://helpx.adobe.com/adobe-character-animator/release-notes.html"},
   ]},
@@ -2559,7 +2568,7 @@ characteranimator:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-cameraraw:{lastChecked:"2026-12-02",releases:[
+cameraraw:{lastChecked:"2026-12-07",releases:[
   {version:"19.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Apple iPhone Duo camera support (Ultrawide and Wide) — new DNG support; requires Camera Raw 19.0, Lightroom 10.0, Lightroom Classic 16.0",url:"https://helpx.adobe.com/camera-raw/using/whats-new.html"},
     {name:"New camera and lens support across multiple manufacturers",url:"https://helpx.adobe.com/camera-raw/using/whats-new.html"},
@@ -2611,7 +2620,7 @@ cameraraw:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-lightroom:{lastChecked:"2026-12-02",releases:[
+lightroom:{lastChecked:"2026-12-07",releases:[
   {version:"Desktop 10.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Tether Capture — shoot directly into Lightroom from a supported camera tethered by USB; available on desktop and iPad",url:"https://helpx.adobe.com/lightroom-cc/using/whats-new/release-notes.html"},
     {name:"Blink Fix — automatically detects and corrects blinks in portrait photos",url:"https://helpx.adobe.com/lightroom-cc/using/whats-new/release-notes.html"},
@@ -2669,7 +2678,7 @@ lightroom:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-lightroomclassic:{lastChecked:"2026-12-02",releases:[
+lightroomclassic:{lastChecked:"2026-12-07",releases:[
   {version:"16.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"AI Blemish Removal — intelligent skin retouching with additional controls for professional workflows",url:"https://helpx.adobe.com/lightroom-classic/help/whats-new/release-notes.html"},
     {name:"Depth Map masking — mask using depth data from compatible camera files for precise subject/background separation",url:"https://helpx.adobe.com/lightroom-classic/help/whats-new/release-notes.html"},
@@ -2728,7 +2737,7 @@ lightroomclassic:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-bridge:{lastChecked:"2026-12-02",releases:[
+bridge:{lastChecked:"2026-12-07",releases:[
   {version:"17.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Import Media — new Import Media dialog replaces Adobe Photo Downloader (APD); APD stops working on macOS 28 as Apple phases out Rosetta 2",url:"https://helpx.adobe.com/bridge/desktop/whats-new/whats-new.html"},
     {name:"Re-sign assets — manually re-sign assets anytime from the Metadata panel or right-click context menu",url:"https://helpx.adobe.com/bridge/desktop/whats-new/whats-new.html"},
@@ -2764,7 +2773,7 @@ bridge:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-acrobat:{lastChecked:"2026-12-02",releases:[
+acrobat:{lastChecked:"2026-12-07",releases:[
   {version:"Continuous Oct. 2026",name:"October 2026 release",date:"Oct. 2026",isNew:false,features:[
     {name:"Create visual assets from document content — generate flyers, social posts, and newsletters from PDF content using Adobe Express AI Assistant; conversational refinement before sharing",url:"https://helpx.adobe.com/acrobat/desktop/whats-new/whats-new-acrobat-desktop.html"},
     {name:"Interactive reports and presentations — create shareable interactive presentations from Acrobat content",url:"https://helpx.adobe.com/acrobat/desktop/whats-new/whats-new-acrobat-desktop.html"},
@@ -2808,7 +2817,7 @@ acrobat:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-firefly:{lastChecked:"2026-12-02",releases:[
+firefly:{lastChecked:"2026-12-07",releases:[
   {version:"2026 (Nov.)",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Firefly Design (Beta) — unified canvas for vector, raster, motion, 3D, and print in one workspace; auto-extracts brand kit; Creative Agent enforces brand rules across artboards",url:"https://helpx.adobe.com/firefly/web/whats-new/new-features/whats-new.html"},
     {name:"Relight in Firefly — add and adjust interactive lighting in Firefly web app",url:"https://helpx.adobe.com/firefly/web/whats-new/new-features/whats-new.html"},
@@ -2895,7 +2904,7 @@ firefly:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-substance3dpainter:{lastChecked:"2026-12-02",releases:[
+substance3dpainter:{lastChecked:"2026-12-07",releases:[
   {version:"12.2",name:"October 2026 release",date:"Oct. 2026",isNew:false,features:[
     {name:"Cage painting — new brush-based workflow for fixing baking cage issues when baking texture maps; fix artefacts where high-poly geometry falls outside the generated cage",url:"https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes"},
     {name:"Polygon Fill overhaul — two new selection modes for polygon loops; full support for all blending modes available in the layer stack",url:"https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes"},
@@ -2934,7 +2943,7 @@ substance3dpainter:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-substance3ddesigner:{lastChecked:"2026-12-02",releases:[
+substance3ddesigner:{lastChecked:"2026-12-07",releases:[
   {version:"16.0.5",name:"Bug fix release",isBugFix:true,date:"Aug. 27, 2026",isNew:false,features:[
     {name:"Bug fixes only — see complete release notes for details",url:"https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes"},
   ]},
@@ -2952,7 +2961,7 @@ substance3ddesigner:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-substance3dstager:{lastChecked:"2026-12-02",releases:[
+substance3dstager:{lastChecked:"2026-12-07",releases:[
   {version:"3.1.x",name:"Version 3.1.x — 2025",date:"Jan.–Nov. 2025",isNew:false,features:[
     {name:"Security vulnerability fixes (versions 3.1.4, 3.1.2, 3.1.1)",url:"https://helpx.adobe.com/substance-3d-stager/release-notes/all-changes.html"},
     {name:"Creative Cloud Libraries support will be discontinued in a future version",url:"https://helpx.adobe.com/substance-3d-stager/release-notes/all-changes.html"},
@@ -2968,7 +2977,7 @@ substance3dstager:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-substance3dsampler:{lastChecked:"2026-12-02",releases:[
+substance3dsampler:{lastChecked:"2026-12-07",releases:[
   {version:"6.0.3",name:"Bug fix release",isBugFix:true,date:"Aug. 27, 2026",isNew:false,features:[
     {name:"Bug fixes only — see complete release notes for details",url:"https://experienceleague.adobe.com/en/docs/substance-3d-sampler/using/release-notes/all-changes"},
   ]},
@@ -3002,8 +3011,8 @@ substance3dsampler:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-photoshopipad:{lastChecked:"2026-12-02",releases:[
-  {version:"28.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:true,features:[
+photoshopipad:{lastChecked:"2026-12-07",releases:[
+  {version:"28.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Relight — add, adjust, and reshape non-destructive lights in any photo; reopen and edit at any time (same as desktop 28.0)",url:"https://helpx.adobe.com/photoshop/mobile/whats-new/whats-new-photoshop-ipad.html"},
     {name:"Generative Recompose — reformat images for new canvas sizes and aspect ratios using AI; repositions subjects and adapts backgrounds",url:"https://helpx.adobe.com/photoshop/mobile/whats-new/whats-new-photoshop-ipad.html"},
     {name:"Dynamic text improvements — character-level attributes (font size, bold, underline, OpenType) preserved when enabling/disabling Dynamic Text on paths and shapes",url:"https://helpx.adobe.com/photoshop/mobile/whats-new/whats-new-photoshop-ipad.html"},
@@ -3016,8 +3025,8 @@ photoshopipad:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-photoshopmobile:{lastChecked:"2026-12-02",releases:[
-  {version:"28.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:true,features:[
+photoshopmobile:{lastChecked:"2026-12-07",releases:[
+  {version:"28.0",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Enhance Edge — AI-powered edge refinement for cleaner cutouts; available on pixel layers",url:"https://helpx.adobe.com/photoshop/web/photoshop-web-release-notes.html"},
     {name:"Generative Fill improvements — improved results with updated Firefly Image model",url:"https://helpx.adobe.com/photoshop/web/photoshop-web-release-notes.html"},
   ]},
@@ -3027,8 +3036,8 @@ photoshopmobile:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-photoshopweb:{lastChecked:"2026-12-02",releases:[
-  {version:"Nov. 2026",name:"November 2026 update",date:"Nov. 2026",isNew:true,features:[
+photoshopweb:{lastChecked:"2026-12-07",releases:[
+  {version:"Nov. 2026",name:"November 2026 update",date:"Nov. 2026",isNew:false,features:[
     {name:"Enhance Edge — AI-powered edge refinement for selections and cutouts",url:"https://helpx.adobe.com/photoshop/web/photoshop-web-release-notes.html"},
     {name:"Generative Fill — updated Firefly Image model with improved quality",url:"https://helpx.adobe.com/photoshop/web/photoshop-web-release-notes.html"},
     {name:"Acrobat integration in Google Drive and Gmail — open and edit PDFs directly from Drive file previews or Gmail attachments without leaving Google Workspace",url:"https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity"},
@@ -3040,7 +3049,7 @@ photoshopweb:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-illustratoripad:{lastChecked:"2026-12-02",releases:[
+illustratoripad:{lastChecked:"2026-12-07",releases:[
   {version:"iPad 2026",name:"Latest iPad release",date:"2026",isNew:false,features:[
     {name:"Full vector editing on iPad — work with .ai cloud documents with the same tools as desktop Illustrator",url:"https://helpx.adobe.com/illustrator/ipad/whats-new/whats-new-ipad.html"},
     {name:"Text to Vector Graphic — generate vector artwork from a text prompt directly on iPad",url:"https://helpx.adobe.com/illustrator/ipad/whats-new/whats-new-ipad.html"},
@@ -3048,8 +3057,8 @@ illustratoripad:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-acrobatmobile:{lastChecked:"2026-12-02",releases:[
-  {version:"Nov. 2026",name:"November 2026 — Google Workspace integration",date:"Nov. 10, 2026",isNew:true,features:[
+acrobatmobile:{lastChecked:"2026-12-07",releases:[
+  {version:"Nov. 2026",name:"November 2026 — Google Workspace integration",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Google Drive and Gmail integration — 'Edit with Acrobat' option in Google Drive file previews; open and annotate PDFs from Gmail attachments; access Acrobat directly from Gemini chat",url:"https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity"},
     {name:"Google AI models in Acrobat AI Assistant — Google's latest frontier models added to Acrobat AI Assistant for conversational PDF editing, understanding documents, and creating polished assets",url:"https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity"},
     {name:"Acrobat accessible from Google Search AI Mode — Adobe and Google partnership brings Acrobat tools into Google Search AI Mode",url:"https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity"},
@@ -3061,8 +3070,8 @@ acrobatmobile:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-acrobatweb:{lastChecked:"2026-12-02",releases:[
-  {version:"Nov. 2026",name:"November 2026 — AI Assistant web search",date:"Nov. 2026",isNew:true,features:[
+acrobatweb:{lastChecked:"2026-12-07",releases:[
+  {version:"Nov. 2026",name:"November 2026 — AI Assistant web search",date:"Nov. 2026",isNew:false,features:[
     {name:"Web search in AI Assistant — combine document-based answers with current online context; toggle web access on/off; clickable citations from web sources; documents stay in Acrobat and aren't sent to search providers",url:"https://releasebot.io/updates/adobe"},
     {name:"Interactive reports and presentations from documents — turn any PDF into a shareable interactive report or presentation; fully editable output",url:"https://helpx.adobe.com/acrobat/web/whats-new/release-notes.html"},
   ]},
@@ -3073,8 +3082,8 @@ acrobatweb:{lastChecked:"2026-12-02",releases:[
   ]},
 ]},
 
-expressmobile:{lastChecked:"2026-12-02",releases:[
-  {version:"Nov. 2026",name:"November 2026 release",date:"Nov. 10, 2026",isNew:true,features:[
+expressmobile:{lastChecked:"2026-12-07",releases:[
+  {version:"Nov. 2026",name:"November 2026 release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Design in AI chat apps — describe what to create in plain language in an AI chat app, pick a template, refine it in the Express editor without leaving the chat",url:"https://helpx.adobe.com/express/mobile/whats-new/whats-new.html"},
     {name:"Publish to YouTube from Scheduler — plan, preview, and publish videos and Shorts directly to YouTube from Content Scheduler on mobile",url:"https://helpx.adobe.com/express/mobile/whats-new/release-notes.html"},
     {name:"Access PSD and Illustrator files in Files — open .psd and .ai files directly from the Express Home experience on iOS and Android",url:"https://helpx.adobe.com/express/mobile/whats-new/release-notes.html"},
@@ -3090,7 +3099,7 @@ expressmobile:{lastChecked:"2026-12-02",releases:[
 ]},
 
 
-frameio:{lastChecked:"2026-12-02",releases:[
+frameio:{lastChecked:"2026-12-07",releases:[
   {version:"Nov. 2026",name:"November 2026 — MAX release",date:"Nov. 10, 2026",isNew:false,features:[
     {name:"Premiere panel GA — Frame.io panel inside Premiere now generally available; browse comments, assets, and projects without leaving Premiere",url:"https://updates.frame.io"},
     {name:"Frame.io in Top App Bar — access Frame.io from any Adobe app via the Creative Cloud Top App Bar without losing your place",url:"https://updates.frame.io"},
@@ -3168,7 +3177,7 @@ frameio:{lastChecked:"2026-12-02",releases:[
 ]},
 
 
-frameiodrive:{lastChecked:"2026-12-02",releases:[
+frameiodrive:{lastChecked:"2026-12-07",releases:[
   {version:"2026",name:"Frame.io Drive",date:"2026",isNew:false,features:[
     {name:"Frame.io Drive — mount Frame.io projects as a local drive on Mac or Windows; stream media on demand without downloading entire files",url:"https://frame.io/drive"},
     {name:"Premiere integration — access Frame.io Drive footage directly from the Premiere media browser without importing or copying files",url:"https://helpx.adobe.com/premiere/desktop/whats-new/whats-new.html"},
@@ -3178,7 +3187,7 @@ frameiodrive:{lastChecked:"2026-12-02",releases:[
 
 
 // ─── BETA ─────────────────────────────────────────────────────────────────────
-illustratorbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+illustratorbeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"30.9.66",name:"Beta build 30.9.66 — Quick Skill Guide",date:"Sep. 2026",isNew:false,isBeta:true,features:[
     {name:"Quick Skill Guide — learn Illustrator tools right inside the app; pick a skill, Illustrator opens a ready-made sample file with step-by-step instructions and a short video; three batches of content now available (Batch 1–3)",url:"https://community.adobe.com/announcements-654"},
   ]},
@@ -3215,7 +3224,7 @@ illustratorbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-photoshopbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+photoshopbeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"28.1",name:"November 2026 Beta — AI Assistant + Mockup",date:"Nov. 10, 2026",isNew:false,isBeta:true,features:[
     {name:"AI Assistant (Beta) — describe edits in natural language, automate multi-step tasks, get creative guidance and how-to instructions directly in Photoshop",url:"https://helpx.adobe.com/photoshop/desktop/whats-new/whats-new-in-photoshop-beta-on-desktop.html"},
     {name:"Mockup — place logos or artwork on any image and AI-blend them with the surface lighting and texture for realistic one-click mockups; also available via Rotate Object",url:"https://community.adobe.com/announcements-698"},
@@ -3276,7 +3285,7 @@ photoshopbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-indesignbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+indesignbeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"22.0",name:"InDesign Beta 22.0",date:"Sep. 29, 2026",isNew:false,isBeta:true,features:[
     {name:"AI Assistant improvements — more polished conversational experience; ask questions and handle routine layout and text tasks with prompts; improved navigation and response quality",url:"https://community.adobe.com/announcements-670"},
     {name:"New version (22.0) — major version bump indicating significant architectural or feature changes under the hood",url:"https://community.adobe.com/announcements-670"},
@@ -3303,10 +3312,11 @@ indesignbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-premierebeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+premierebeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"27.1.59",name:"Color Mode improvements + Generative Remove",date:"Nov. 2026",isNew:false,isBeta:true,features:[
     {name:"Color Mode improvements — new round of Color Mode updates in public beta; multiple refinements based on user feedback since 27.0 launch",url:"https://community.adobe.com/announcements-732"},
     {name:"Generative Remove (Beta) — remove moving objects from video using AI; tracks and removes subjects across frames leaving clean background",url:"https://community.adobe.com/announcements-732"},
+    {name:"Enhance Audio smart stem detection — now surfaces only the stems a clip actually contains rather than showing every possible stem every time; adapts UI to clip content (music-only, dialogue-only, mixed, etc.)",url:"https://community.adobe.com/product-updates"},
   ]},
   {version:"27.0 Build 39",name:"Timeline Track Header labels",date:"Sep. 2026",isNew:false,isBeta:true,features:[
     {name:"Timeline Track Header color labels — assign colors to individual timeline tracks from the track header right-click menu; toggle color on/off; 16 colors available; scoped to track headers only so clip colors stay untouched",url:"https://community.adobe.com/announcements-732"},
@@ -3335,7 +3345,7 @@ premierebeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-aftereffectsbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+aftereffectsbeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"27.1.0.049",name:"3D materials scripting + Triplanar + text performance",date:"Nov. 2026",isNew:false,isBeta:true,features:[
     {name:"Material Assignment Scripting API — assign and control 3D materials on layers via scripting; enables data-driven 3D material workflows",url:"https://community.adobe.com/announcements-532"},
     {name:"Point Light shadows in Advanced 3D renderer — cast accurate shadows from point lights onto 3D layers and objects",url:"https://community.adobe.com/announcements-532"},
@@ -3365,7 +3375,7 @@ aftereffectsbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-lightroomclassicbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
+lightroomclassicbeta:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"Desktop 9.3.2",name:"Lightroom 9.3.2",date:"Jun. 2026",isNew:false,isBeta:true,features:[
     {name:"🆕 New camera and lens support",url:"https://community.adobe.com/announcements-678/explore-what-s-new-in-lightroom-desktop-9-3-2-1625553"},
     {name:"🆕 Bug fixes from the community",url:"https://community.adobe.com/announcements-678/explore-what-s-new-in-lightroom-desktop-9-3-2-1625553"},
@@ -3384,7 +3394,7 @@ lightroomclassicbeta:{lastChecked:"2026-12-02",isBeta:true,releases:[
   ]},
 ]},
 
-illustratorweb:{lastChecked:"2026-12-02",isBeta:true,releases:[
+illustratorweb:{lastChecked:"2026-12-07",isBeta:true,releases:[
   {version:"Web Beta",name:"Illustrator on the Web (beta)",date:"Ongoing",isBeta:true,features:[
     {name:"Simplified workspace — modern browser-based interface for Illustrator",url:"https://helpx.adobe.com/illustrator/web/get-set-up/learn-the-basics/overview.html"},
     {name:"Quick Pen Tool (beta) — draw custom shapes directly in the browser",url:"https://helpx.adobe.com/illustrator/web/get-set-up/learn-the-basics/overview.html"},
